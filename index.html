@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sorry Baby 💗</title>
+<style>
+body {
+    background: linear-gradient(135deg, #ffe6f2, #fbc2eb, #fad0c4);
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+    text-align: center;
+    padding: 0;
+}
+
+#question {
+    font-size: 50px; /* Text made bigger */
+    color: #ff2975;
+    margin-bottom: 60px;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+}
+
+.btn {
+    padding: 20px 45px; /* Bigger buttons */
+    margin: 20px;
+    font-size: 26px; /* Bigger text */
+    border: none;
+    border-radius: 15px;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+#yes { background: #ff4d88; }
+#yes:hover { transform: scale(1.1); }
+
+#no { background: #333; position: relative; }
+
+.heart {
+    position: absolute;
+    font-size: 24px;
+    animation: float 5s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0% {transform: translateY(100vh) scale(0.5); opacity:0;}
+    50% {opacity:1;}
+    100% {transform: translateY(-50px) scale(1);}
+}
+
+.bubble-heart {
+    position: absolute;
+    font-size: 100px;
+    color: #ff66b2;
+    opacity: 0.9;
+    pointer-events: none;
+    animation: explode 1.5s forwards;
+}
+
+@keyframes explode {
+    0% {transform: scale(0); opacity:0;}
+    50% {transform: scale(1.5); opacity:1;}
+    100% {transform: scale(1); opacity:0;}
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #ff66b2;
+    opacity: 0.9;
+    pointer-events: none;
+    animation: confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+    0% {transform: translateY(0) rotate(0deg);}
+    100% {transform: translateY(100vh) rotate(360deg);}
+}
+</style>
+</head>
+<body>
+
+<h1 id="question">I’m really sorry maaf krdo plewwz 😔</h1>
+
+<button id="yes" class="btn" onclick="nextQuestion()">Yes</button>
+<button id="no" class="btn" onclick="noClicked()">No</button>
+
+<script>
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.textContent = "💗";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.fontSize = (15 + Math.random()*25) + "px";
+    heart.style.animationDuration = (4 + Math.random()*2) + "s";
+    document.body.appendChild(heart);
+    setTimeout(()=> heart.remove(),5000);
+}
+setInterval(createHeart,500);
+
+// Updated Sorry prompts
+let step = 0;
+let questions = [
+    "I’m really sorry maaf krdo plewwz 😔",
+    "Plzz forgive me ☹️",
+    "I didn’t mean to hurt you 😭",
+    "plzewwwzzz maaf krdoo plewzz 🥺❤️"
+];
+
+function nextQuestion() {
+    step++;
+    if(step >= questions.length){
+        document.body.innerHTML = "<h1 style='color:#ff2975; font-size:48px; text-shadow:2px 2px 5px rgba(0,0,0,0.3)'>Yayyy! I’m really sorry and I love you 💗😘</h1>";
+        createExplodeHearts(15); // multiple hearts explode
+        createConfetti(50);      // confetti effect
+        return;
+    }
+    document.getElementById("question").innerText = questions[step];
+}
+
+// No button behavior
+function noClicked() {
+    if(step < 3){
+        nextQuestion(); 
+        return;
+    }
+    let noBtn = document.getElementById("no");
+    noBtn.style.position = "absolute";
+    let x = Math.random() * (window.innerWidth - 150);
+    let y = Math.random() * (window.innerHeight - 80);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+// Multiple heart explosion
+function createExplodeHearts(count){
+    for(let i=0;i<count;i++){
+        const bubble = document.createElement('div');
+        bubble.classList.add('bubble-heart');
+        bubble.textContent = "💗";
+        bubble.style.left = Math.random() * window.innerWidth + "px";
+        bubble.style.top = Math.random() * window.innerHeight + "px";
+        bubble.style.animationDuration = (1 + Math.random()*1) + "s";
+        document.body.appendChild(bubble);
+        setTimeout(()=> bubble.remove(),1500);
+    }
+}
+
+// Confetti
+function createConfetti(count){
+    for(let i=0;i<count;i++){
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        confetti.style.left = Math.random()*window.innerWidth + "px";
+        confetti.style.backgroundColor = ["#ff66b2","#ff99cc","#ffb6c1","#ffc0cb"][Math.floor(Math.random()*4)];
+        confetti.style.width = confetti.style.height = (5 + Math.random()*10)+"px";
+        confetti.style.animationDuration = (2 + Math.random()*2)+"s";
+        document.body.appendChild(confetti);
+        setTimeout(()=> confetti.remove(),3000);
+    }
+}
+</script>
+</body>
+</html>
